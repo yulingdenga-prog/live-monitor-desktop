@@ -8,7 +8,8 @@
     "build": "tsc --noEmit && vite build",
     "start": "electron .",
     "test": "node --test tests/*.test.cjs",
-    "package": "npm run build && electron-builder --win --x64 --dir && node scripts/preserve-launcher.cjs"
+    "package": "npm run build && electron-builder --win --x64 --dir --publish never && node scripts/preserve-launcher.cjs",
+    "installer:win": "npm run package && electron-builder --win nsis --x64 --prepackaged release/win-unpacked --publish never"
   },
   "dependencies": {
     "cheerio": "^1.2.0",
@@ -42,12 +43,23 @@
       "assets/**/*",
       "node_modules/sql.js/**/*",
       "package.json",
+      "THIRD_PARTY_NOTICES.md",
       "src/**/*"
     ],
     "win": {
       "icon": "assets/icon.ico",
       "signExecutable": false,
       "signAndEditExecutable": false
+    },
+    "nsis": {
+      "artifactName": "${name}-${version}-win-${arch}-setup.${ext}",
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "runAfterFinish": false,
+      "installerLanguages": ["zh_CN"],
+      "language": "2052"
     },
     "asar": true,
     "electronDist": "node_modules/electron/dist",
@@ -56,11 +68,20 @@
         "from": "vendor/hermes-runtime",
         "to": "hermes-runtime",
         "filter": [
-          "**/*",
+          "python/**/*",
+          "hermes/**/*",
+          "licenses/**/*",
+          "manifest.json",
+          "dependencies.json",
+          "NOTICE.txt",
           "!**/__pycache__/**",
           "!**/*.pyc",
-          "!README.md",
-          "!licenses/**/*"
+          "!**/.git/**",
+          "!**/.env*",
+          "!**/credentials.json",
+          "!**/auth.json",
+          "!**/Cookies*",
+          "!**/*.sqlite*"
         ]
       },
       {

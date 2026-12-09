@@ -12,7 +12,13 @@
 
 ![经营助手，展示对话与运营建议](docs/screenshots/assistant.png)
 
-## 安装与启动
+## Windows 安装
+
+[下载 Windows x64 安装包](https://github.com/yulingdenga-prog/live-monitor-desktop/releases/download/v0.4.16/live-monitor-desktop-0.4.16-win-x64-setup.exe)
+
+双击下载的 `.exe`，选择安装位置，完成后从桌面或开始菜单打开「直播监测」。安装包包含 Electron 和 Hermes 运行环境。使用经营助手时，在软件内配置自己的模型接口。
+
+## 从源码运行
 
 在 Windows x64 安装 **Node.js 24 或更新版本**以及 npm。在项目目录打开 PowerShell，执行以下命令。
 
@@ -36,10 +42,10 @@ npm start
 
 ```powershell
 npm test
-npm run package
+npm run installer:win
 ```
 
-单元测试使用本地测试数据。完整 Windows 打包需先恢复固定版本的 Hermes/Python 运行环境。打包后启动 `release/win-unpacked/直播监测.exe`，分发程序时保留同目录的配套文件。见 [开发与构建](docs/BUILD.md)。
+单元测试使用本地测试数据。制作 Windows 安装包前，按说明恢复固定版本的 Hermes/Python 运行环境。安装包生成在 `release/`。见 [开发与构建](docs/BUILD.md)。
 
 采集记录、浏览器登录状态和模型设置在本机管理。模型分析会根据所选功能把相关内容发送给设置中的模型服务。
 

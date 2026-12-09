@@ -14,7 +14,7 @@ npm run build
 
 ## 2. 恢复 Hermes 运行依赖
 
-为避免把 Python、所有第三方包、上游源码及生成缓存提交到 Git，仓库只保留运行环境的固定版本、依赖清单与许可。开发前请从可信的 **0.4.12 / 0.4.13 / 0.4.14 完整程序** 中取得 `resources/hermes-runtime/`；这些版本使用同一固定 Hermes revision。增量更新包不包含这套运行依赖。
+仓库保留了运行环境的固定版本、依赖清单与许可。可从本项目 [v0.4.16 的 Windows 安装版](https://github.com/yulingdenga-prog/live-monitor-desktop/releases/tag/v0.4.16) 安装目录内取得 `resources/hermes-runtime/`。此前可信的 0.4.12 至 0.4.14 完整程序也包含同一版本的运行环境。
 
 在本仓库根目录执行：
 
@@ -30,10 +30,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\restore-hermes-run
 
 ```powershell
 npm start
-npm run package
+npm run installer:win
 ```
 
-程序包位于 `release/win-unpacked/`。完整目录必须一起交付。增量包还需检查客户基线版本、exe 与 app.asar 是否匹配、文件哈希、备份及失败回滚，不能仅凭前端构建成功发布。
+安装包为 `release/live-monitor-desktop-<版本>-win-x64-setup.exe`。`npm run package` 生成供本地检查的 `release/win-unpacked/`，安装构建会使用同一份程序目录。
 
 ## 4. 测试边界
 

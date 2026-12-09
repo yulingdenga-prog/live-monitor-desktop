@@ -1,0 +1,1 @@
+const {spawn}=require('node:child_process');const env={...process.env};delete env.ELECTRON_RUN_AS_NODE;const p=spawn(require('electron'),process.argv.slice(2),{env,windowsHide:true,stdio:'inherit'});let timedOut=false;const t=setTimeout(()=>{timedOut=true;p.kill()},180000);p.on('close',c=>{clearTimeout(t);process.exit(timedOut?124:(c??1))});

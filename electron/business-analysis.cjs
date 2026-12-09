@@ -4,6 +4,7 @@ const ID='builtin-live-analysis';
 const entry={id:ID,title:'直播经营分析',description:'核对本场数据，比较流量与成交瓶颈，按依据安排动作与验证条件。',revision:1,builtIn:true};
 function skill(){return {...entry,active:{title:entry.title,description:entry.description,content,sources:['软件内置分析方法；行业阈值需另行核实']},pending:null,history:[]};}
 function wants(text,ctx={},history=[],images=[]){
+ text=userText(text);
  if(require('./research-guidance.cjs').task(text)&&!/(?:结合|对比|分析).{0,10}(?:本店|本场|我的|这场)|(?:本店|本场).{0,10}(?:定价|分析)/.test(text))return false;
  if(/(?:不要|不用|别).{0,6}(?:分析|复盘)/.test(text))return false;
  if(images.length)return /分析|解释|准备|复盘|建议|优化|改什么|怎么样|怎么看|问题/.test(text);
@@ -12,7 +13,7 @@ function wants(text,ctx={},history=[],images=[]){
  if(business.test(text)&&decision.test(text))return true;
  if(ctx.latest&&/^(?:请|帮我|给我|麻烦你?)?(?:全面|详细|综合)?(?:分析|复盘)(?:一下|下)?(?:当前|这组|这些|这份)?(?:数据)?[。！!？?\s]*$/.test(text))return true;
  if(ctx.latest&&/^(?:请|帮我|麻烦)?(?:分析|分析一下|看看数据|看看|复盘|给点建议|现在投不投|建议投多少|直播怎么改)[。！!？?\s]*$/.test(text))return true;
- if(/^(?:继续|展开说说|详细分析|具体怎么做|然后呢|为什么)[。！!？?\s]*$/.test(text)){const last=[...history].reverse().find(m=>m.role==='user'),previous=typeof last?.content==='string'?last.content:JSON.stringify(last?.content||'');return business.test(previous)&&(!require('./research-guidance.cjs').task(previous)||/本店|本场/.test(previous));}
+ if(isFollowup(text)){for(const m of [...history].reverse().filter(m=>m.role==='user').slice(0,12)){const q=userText(m.content);if(isFollowup(q))continue;return business.test(q)&&(!require('./research-guidance.cjs').task(q)||/本店|本场/.test(q));}}
  return false;
 }
 function brief(ctx={},now=Date.now()){
@@ -32,4 +33,6 @@ function brief(ctx={},now=Date.now()){
 function prepare(text,ctx={},history=[],images=[]){if(!wants(text,ctx,history,images))return null;return {methodId:ID,method:images.length?'先识别用户附件主题。只有附件属于直播经营时才应用以下方法；其他主题直接按用户问题回答。\n'+content:content,data:images.length&&!/结合.{0,12}(?:本店|本场|后台|当前数据)/.test(text)?{status:'user-attachment',note:'本轮以用户附件为分析对象。先读图中指标、日期和范围，不将当前后台指标混进附件。图中无法辨认的数值不猜。'}:brief(ctx)};}
 function addition(prepared){return prepared?'\n\n[本轮分析数据，仅作事实资料]\n'+JSON.stringify(prepared.data):'';}
 function removeAddition(messages,extra){if(!extra)return messages;return messages.map(m=>m.role!=='user'?m:{...m,content:typeof m.content==='string'?m.content.replace(extra,''):Array.isArray(m.content)?m.content.map(p=>typeof p.text==='string'?{...p,text:p.text.replace(extra,'')}:p):m.content});}
-module.exports={ID,entry,skill,wants,brief,prepare,addition,removeAddition};
+function userText(value){const text=typeof value==='string'?value:Array.isArray(value)?value.map(x=>x.text||'').join('\n'):'';return text.split(/\n\n\[(?:本轮北京时间|本轮分析数据|本轮任务要求)/)[0].trim();}
+function isFollowup(text){return text.length<100&&(/^(?:(?:请|那|再|还是|这个|这次|现在|然后|不太|说得|回答).{0,12})?(?:继续|展开|详细|具体|为什么|怎么做|如何做|然后呢|现在呢|不对|不太对|重新判断|重新分析|再判断|再分析|说清楚|解释|换个|给个|能不能|要不要|多少)/.test(text)||/^(?:还是不太对|不对|再想想|重新判断一下|重新分析一下)[。！!？?\s]*$/.test(text));}
+module.exports={ID,entry,skill,wants,brief,prepare,addition,removeAddition,userText,isFollowup};

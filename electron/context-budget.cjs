@@ -11,4 +11,4 @@ function webReference(r,query=''){
  return {query:String(r.query||'').slice(0,300),provider:r.provider,readCount:(r.pages||[]).length,includedPages:pages.length,pages,results:(r.results||[]).slice(0,10).map(p=>({url:String(p.url||'').slice(0,800),title:String(p.title||'').slice(0,150)})),errors:(r.errors||[]).slice(-5).map(e=>({reason:String(e.reason||e).slice(0,300)})),error:r.error,note:r.note,knowledgeReviewError:r.knowledgeReviewError};
 }
 function history(rows,maxChars=6500){const selected=[];let size=0;for(const row of [...rows].reverse()){if(selected.length>=8)break;const content=excerpt(row.content,2400);if(size+content.length>maxChars)break;selected.unshift({...row,content});size+=content.length;}return selected;}
-module.exports={clean,reference,history,excerpt,webReference};
+module.exports={clean,reference,history,excerpt,webReference,terms};

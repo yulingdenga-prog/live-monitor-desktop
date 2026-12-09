@@ -2,11 +2,14 @@ import {RichText} from './rich-text';
 import React,{useState} from 'react';
 export function HermesPanel({state,act,skillsOnly=false}:any){
  const [selected,select]=useState<any>(null),[checking,check]=useState(false),[result,setResult]=useState('');
+ const [memories,setMemories]=useState<any>(null);
  const h=state.hermes;
  if(!h)return null;
  const load=async(id:string)=>select(await act('hermes:skill',{id}));
  return <div className="panel hermes-panel"><span className="eyebrow">LEARN FROM EXPERIENCE</span><h2>{skillsOnly?'助手方法':'助手引擎与方法'}</h2>
- <p>对话中说“记住这个方法，以后这样处理”，助手可整理方法。已采纳经验统一在经验库查看；这里管理内置方法和独立保存的方法。</p>
+ <p>助手可在任务中整理可复用的方法和脚本，并按问题读取相关经验。你也可以说“把这次方法并入技能”。已采纳经营经验继续在经验库查看。</p>
+ <button onClick={async()=>setMemories(memories?null:await act('hermes:memory'))}>{memories?'收起长期记忆':'查看长期记忆'}</button>
+ {memories&&<div className="skill-preview"><h3>本店长期记忆</h3><RichText text={memories.memory||'尚未保存稳定的事实或教训。'}/><h3>业务偏好</h3><RichText text={memories.user||'尚未保存业务偏好。'}/></div>}
  {!skillsOnly&&<><label>对话助手<select value={h.engine} onChange={e=>act('hermes:engine',{engine:e.target.value})}><option value="hermes">Hermes · 持续学习</option><option value="legacy">原助手 · 兼容模式</option></select></label>
  <p><span className={'pill '+(h.available?'green':'')}>{h.available?'运行环境已内置':'运行文件不完整'}</span> <small>{h.checked?'核心已启动验证':'尚未检查'} · {h.status}</small></p>
  <button disabled={checking} onClick={async()=>{check(true);try{const r=await act('hermes:check');setResult(r?.text||'检查未通过，请查看页面提示');}finally{check(false)}}}>{checking?'正在检查…':'检查助手运行环境'}</button>{result&&<p role="status">{result}</p>}

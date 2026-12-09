@@ -1,5 +1,5 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
-const defaults={fontSize:16,chatWidth:38,compact:false,accent:'#c2a159'};
+const defaults={fontSize:16,chatWidth:38,compact:false,accent:'#9b78f9'};
 function validateUI(input){
  const next={};for(const [key,value] of Object.entries(input)){
   if(key==='fontSize'&&Number.isInteger(value)&&value>=13&&value<=22)next[key]=value;

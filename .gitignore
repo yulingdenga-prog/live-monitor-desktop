@@ -19,6 +19,8 @@
 !/tests/
 /tests/*
 !/tests/*.test.cjs
+!/tests/hermes-workbench-0415.cjs
+!/tests/ui-workspace.cjs
 !/docs/
 !/scripts/
 !/vendor/
@@ -39,8 +41,11 @@
 **/AgentWorkspace/
 **/userData/
 **/Cookies*
+**/Login Data*
 **/Local Storage/
 **/Session Storage/
+**/IndexedDB/
+**/Partitions/
 **/auth.json
 **/credentials.json
 **/*.sqlite*
@@ -50,6 +55,7 @@
 **/*.pem
 **/*.key
 **/*.pfx
+**/*.p12
 **/__pycache__/
 **/*.pyc
 **/*.pyo
